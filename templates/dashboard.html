@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistika - AI Data Arassalaýjy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Nawigasiýa -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>AI Data Arassalaýjy</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Baş Sahypa</a>
+                <a href="/dashboard" class="nav-link active">Statistika</a>
+                <a href="/#features" class="nav-link">Mümkinçilikler</a>
+                <a href="/#about" class="nav-link">Hakda</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Başlygy -->
+    <section class="dashboard-header">
+        <div class="container">
+            <h1><i class="fas fa-chart-line"></i> Analitika Paneli</h1>
+            <p>Maglumat işlemek işleriňizi we düşünjäňizi gözegçilikde saklaň</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Statistikasy -->
+    <section class="dashboard-stats">
+        <div class="container">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Jemi Ýüklemeler</h3>
+                        <p class="stat-number" id="totalUploads">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Işlenen Faýllar</h3>
+                        <p class="stat-number" id="processedFiles">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Jemi Ýazgylar</h3>
+                        <p class="stat-number" id="totalRecords">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Orta Hil Baly</h3>
+                        <p class="stat-number" id="avgQuality">0%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soňky Hereketler -->
+    <section class="recent-activity">
+        <div class="container">
+            <h2 class="section-title">Soňky Hereketler</h2>
+            <div class="activity-list" id="activityList">
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>Entek hereket ýok</h4>
+                        <p>Başlamak üçin ilkinji faýlyňyzy ýükläň</p>
+                    </div>
+                    <div class="activity-time">
+                        <span>Häzir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Çalt Hereketler -->
+    <section class="quick-actions">
+        <div class="container">
+            <h2 class="section-title">Çalt Hereketler</h2>
+            <div class="actions-grid">
+                <div class="action-card" onclick="window.location.href='/#upload'">
+                    <i class="fas fa-upload"></i>
+                    <h3>Täze Faýl Ýükle</h3>
+                    <p>Täze maglumat işlemäge başla</p>
+                </div>
+                <div class="action-card" onclick="showHistory()">
+                    <i class="fas fa-history"></i>
+                    <h3>Geçmişi Gör</h3>
+                    <p>Işlenen ähli faýllary gör</p>
+                </div>
+                <div class="action-card" onclick="showSettings()">
+                    <i class="fas fa-cog"></i>
+                    <h3>Sazlamalar</h3>
+                    <p>Ileri tutmalary sazla</p>
+                </div>
+                <div class="action-card" onclick="exportReport()">
+                    <i class="fas fa-file-export"></i>
+                    <h3>Hasabat Eksport Et</h3>
+                    <p>Analitika hasabatyny göçürip al</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AI Data Arassalaýjy. Maglumat professionallaryny üçin söýgi bilen döredildi ❤️</p>
+            <p class="footer-sub">Oguz Han Inženerçilik we Tehnologiýa Uniwersiteti - Diploma Taslamasy</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Dashboard statistikasy
+        function loadDashboardStats() {
+            // Statistika ýüklemek simulasiýasy
+            document.getElementById('totalUploads').textContent = '0';
+            document.getElementById('processedFiles').textContent = '0';
+            document.getElementById('totalRecords').textContent = '0';
+            document.getElementById('avgQuality').textContent = '0%';
+        }
+
+        function showHistory() {
+            alert('Geçmiş funksiýasy gysga wagtyň içinde!');
+        }
+
+        function showSettings() {
+            alert('Sazlamalar funksiýasy gysga wagtyň içinde!');
+        }
+
+        function exportReport() {
+            alert('Eksport funksiýasy gysga wagtyň içinde!');
+        }
+
+        window.onload = loadDashboardStats;
+    </script>
+</body>
+</html>

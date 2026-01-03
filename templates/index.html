@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Data Arassalaýjy - Professional Maglumat Işlemek</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Nawigasiýa -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>AI Data Arassalaýjy</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link active">Baş Sahypa</a>
+                <a href="/dashboard" class="nav-link">Statistika</a>
+                <a href="#features" class="nav-link">Mümkinçilikler</a>
+                <a href="#about" class="nav-link">Hakda</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Baş Bölüm -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    AI bilen Maglumat Arassalamak we Taýýarlamak
+                </h1>
+                <p class="hero-subtitle">
+                    Çig maglumatlaryňyzy arassalanan, guralan JSON formatyna öwürmek üçin ösen AI algoritmleri
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToUpload()">
+                        <i class="fas fa-upload"></i> Arassalamaga Başla
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='/dashboard'">
+                        <i class="fas fa-chart-line"></i> Statistikany Gör
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <i class="fas fa-database"></i>
+                    <p>Akylly Kesgitleme</p>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-magic"></i>
+                    <p>Awto Arassalamak</p>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Tassyklanan Netije</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mümkinçilikler Bölümi -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Güýçli Mümkinçilikler</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3>Maglumat Arassalamak</h3>
+                    <p>Dublikatlary aýyrmak, formaty düzetmek, ýok bahalary awtomat işlemek</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Taýýarlamak</h3>
+                    <p>Normallaşdyrmak, standartlaşdyrmak, kodlamak we maglumatyňyzy üýtgetmek</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Analiz</h3>
+                    <p>Maglumatlaryňyz barada jikme-jik düşünje we hil ballary almak</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <h3>JSON Eksport</h3>
+                    <p>Arassalanan maglumatlary optimallaşdyrylan JSON formatynda göçürip almak</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered</h3>
+                    <p>Akylly maglumat işlemek üçin ösen algoritmler</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Çalt Işlemek</h3>
+                    <p>Uly maglumat toplumlaryny optimizirleşdirilen öndürijilik bilen işlemek</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faýl Ýüklemek Bölümi -->
+    <section id="upload" class="upload-section">
+        <div class="container">
+            <h2 class="section-title">Maglumatlaryňyzy Ýükläň</h2>
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Faýlyňyzy şu ýere süýräň we goýuň</h3>
+                    <p>ýa-da göz aýlamak üçin basyň</p>
+                    <input type="file" id="fileInput" accept=".json,.csv,.xlsx" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Faýl Saýla
+                    </button>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-details">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <h4 id="fileName"></h4>
+                            <p id="fileSize"></p>
+                        </div>
+                        <button class="btn-remove" onclick="removeFile()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="progress-bar" id="progressBar" style="display: none;">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Işlemek Opsiýalary -->
+    <section class="options-section" id="optionsSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Işlemek Opsiýalary</h2>
+            <div class="options-grid">
+                <div class="option-group">
+                    <h3><i class="fas fa-broom"></i> Arassalamak Opsiýalary</h3>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="removeNulls" checked>
+                        <span>Null bahalary aýyrmak</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="removeDuplicates" checked>
+                        <span>Dublikatlary aýyrmak</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="removeHtml" checked>
+                        <span>HTML taglary aýyrmak</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="normalizeUnicode" checked>
+                        <span>Unicode-y normallaşdyrmak</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="validateEmails">
+                        <span>Email-leri tassyklamak</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="validateUrls">
+                        <span>URL-leri tassyklamak</span>
+                    </label>
+                </div>
+
+                <div class="option-group">
+                    <h3><i class="fas fa-cogs"></i> Taýýarlamak Opsiýalary</h3>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="normalize" class="preprocess-option">
+                        <span>Normallaşdyrmak (0-1)</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="standardize" class="preprocess-option">
+                        <span>Standartlaşdyrmak (z-score)</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="encode" class="preprocess-option">
+                        <span>Kategoriýalary kodlamak</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="tokenize" class="preprocess-option">
+                        <span>Teksti tokenize etmek</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="aggregate" class="preprocess-option">
+                        <span>Agregasiýa goşmak</span>
+                    </label>
+                    <label class="option-checkbox">
+                        <input type="checkbox" id="transform" class="preprocess-option">
+                        <span>Transformasiýa goşmak</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary btn-large" onclick="processData()">
+                    <i class="fas fa-play"></i> Maglumatlary Işle
+                </button>
+                <button class="btn btn-secondary" onclick="analyzeData()">
+                    <i class="fas fa-chart-line"></i> Ilki Analiz Et
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Netijeler Bölümi -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Işlemek Netijeleri</h2>
+            <div class="stats-grid" id="statsGrid"></div>
+            <div class="data-preview">
+                <h3>Maglumat Görkezişi</h3>
+                <pre id="dataPreview"></pre>
+            </div>
+            <div class="download-section">
+                <button class="btn btn-success btn-large" id="downloadBtn">
+                    <i class="fas fa-download"></i> Arassalanan Maglumaty Göçürip Al
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Biz Barada</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>AI Data Arassalaýjy Näme?</h3>
+                    <p>
+                        AI Data Arassalaýjy - maglumat analitiki we data science bilen meşgullanýan hünärmenler üçin 
+                        döredilen professional guraldyr. Çig maglumatlaryňyzy arassalamak, formatlamak we taýýarlamak 
+                        üçin ösen AI algoritmleri ulanýar.
+                    </p>
+                    <h3>Nädip Işleýär?</h3>
+                    <p>
+                        Sistemamyz iki esasy tapgyrdan ybarat: arassalamak we taýýarlamak. Ilki bilen, faýlyňyzdaky 
+                        ýalňyşlyklary, dublikatlary we format meselelerini tapýar we düzedýär. Soňra bolsa, 
+                        maglumatlaryňyzy machine learning we analitika üçin taýýarlaýar.
+                    </p>
+                    <h3>Kiň Üçin Peýdaly?</h3>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check"></i> Data Science Hünärmenleri</li>
+                        <li><i class="fas fa-check"></i> Machine Learning Inženerler</li>
+                        <li><i class="fas fa-check"></i> Maglumat Analitikleri</li>
+                        <li><i class="fas fa-check"></i> Gözleg Işgärleri</li>
+                        <li><i class="fas fa-check"></i> Talyp we Mugallymlar</li>
+                    </ul>
+                </div>
+                <div class="about-stats">
+                    <div class="about-stat-card">
+                        <i class="fas fa-bolt"></i>
+                        <h4>10x Çalt</h4>
+                        <p>El bilen arassalamakdan</p>
+                    </div>
+                    <div class="about-stat-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>99% Takyk</h4>
+                        <p>AI algoritmler bilen</p>
+                    </div>
+                    <div class="about-stat-card">
+                        <i class="fas fa-users"></i>
+                        <h4>100+ Ulanyjy</h4>
+                        <p>Hergün ulanýar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Habarlaşmak</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-university"></i>
+                        <div>
+                            <h4>Uniwersitet</h4>
+                            <p>Türkmenistanyň Oguz Han adyndaky Inženerçilik we Tehnologiýalar Uniwersiteti</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h4>Taslama</h4>
+                            <p>Diploma Işi - 2025</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <h4>Tehnologiýalar</h4>
+                            <p>Python Flask, AI/ML, Modern Web Stack</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AI Data Arassalaýjy. Gozel Toylyyeva</p>
+            <p class="footer-sub">Türkmenistanyň Oguz Han adyndaky Inženerçilik we Tehnologiýalar Uniwersiteti - Diploma işi</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

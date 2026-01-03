@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "Name": "  Merdan Saparow  ",
+    "email": "merdan@example.com",
+    "Age": "25",
+    "City": "Ashgabat",
+    "salary": 5000,
+    "description": "  <p>Web developer</p>  "
+  },
+  {
+    "id": 2,
+    "Name": "Aylar Gurbanowa",
+    "email": "invalid-email",
+    "Age": "22",
+    "City": "Mary",
+    "salary": 4500,
+    "description": "Data analyst"
+  },
+  {
+    "id": 3,
+    "Name": "Merdan Saparow",
+    "email": "merdan@example.com",
+    "Age": "25",
+    "City": "Ashgabat",
+    "salary": 5000,
+    "description": "<p>Web developer</p>"
+  },
+  {
+    "id": 4,
+    "Name": "Döwran Baýramow",
+    "email": "",
+    "Age": null,
+    "City": "Türkmenabat",
+    "salary": 3800,
+    "description": "  Designer  "
+  },
+  {
+    "id": 5,
+    "Name": "Gülalek Nurmuhammedowa",
+    "email": "gulalek@test.tm",
+    "Age": "28",
+    "City": "Balkanabat",
+    "salary": 6200,
+    "description": "Project manager <script>alert('test')</script>"
+  }
+]
