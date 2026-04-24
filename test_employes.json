@@ -1,0 +1,62 @@
+[
+  {
+    "student_id": "S001",
+    "Full Name": "  Selbi Öwezowa  ",
+    "email": "selbi@student.tm",
+    "age": 20,
+    "faculty": "Computer Science",
+    "gpa": "3.8",
+    "phone": "+99365123456",
+    "address": "Aşgabat, Türkmenistan"
+  },
+  {
+    "student_id": "S002",
+    "Full Name": "Maksat Atayev",
+    "email": "maksat_gmail.com",
+    "age": null,
+    "faculty": "Engineering",
+    "gpa": "3.5",
+    "phone": "65234567",
+    "address": ""
+  },
+  {
+    "student_id": "S001",
+    "Full Name": "  Selbi Öwezowa  ",
+    "email": "selbi@student.tm",
+    "age": 20,
+    "faculty": "Computer Science",
+    "gpa": "3.8",
+    "phone": "+99365123456",
+    "address": "Aşgabat, Türkmenistan"
+  },
+  {
+    "student_id": "S003",
+    "Full Name": "Jeren Gurbanova",
+    "email": "jeren@student.tm",
+    "age": "19",
+    "faculty": "Medicine",
+    "gpa": "4.0",
+    "phone": "993-65-345-678",
+    "address": "  Mary, Türkmenistan  "
+  },
+  {
+    "student_id": "S004",
+    "Full Name": "Arslan Hojayev",
+    "email": "arslan@test.tm",
+    "age": "21",
+    "faculty": null,
+    "gpa": "3.2",
+    "phone": "",
+    "address": "<p>Türkmenabat</p>"
+  },
+  {
+    "student_id": "S005",
+    "Full Name": "Maral Amanowa",
+    "email": "maral@student.tm",
+    "age": "20",
+    "faculty": "Computer Science",
+    "gpa": "3.9",
+    "phone": "+993 65 456789",
+    "address": "Daşoguz, Türkmenistan"
+  }
+]

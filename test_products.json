@@ -1,0 +1,62 @@
+[
+  {
+    "Product ID": "P001",
+    "Product_Name": "  Laptop Dell XPS 15  ",
+    "Category": "Electronics",
+    "Price": "1200.50",
+    "Stock": "15",
+    "description": "<div>High performance laptop with 16GB RAM</div>",
+    "rating": "4.5",
+    "url": "https://example.com/laptop-xps15"
+  },
+  {
+    "Product ID": "P002",
+    "Product_Name": "iPhone 14 Pro",
+    "Category": "Electronics",
+    "Price": "999",
+    "Stock": null,
+    "description": "Latest iPhone model",
+    "rating": "4.8",
+    "url": "invalid-url-without-protocol"
+  },
+  {
+    "Product ID": "P001",
+    "Product_Name": "  Laptop Dell XPS 15  ",
+    "Category": "Electronics",
+    "Price": "1200.50",
+    "Stock": "15",
+    "description": "<div>High performance laptop with 16GB RAM</div>",
+    "rating": "4.5",
+    "url": "https://example.com/laptop-xps15"
+  },
+  {
+    "Product ID": "P003",
+    "Product_Name": "Samsung Galaxy Tab",
+    "Category": "",
+    "Price": "450.00",
+    "Stock": "25",
+    "description": "  Tablet for productivity  ",
+    "rating": null,
+    "url": "https://example.com/galaxy-tab"
+  },
+  {
+    "Product ID": "P004",
+    "Product_Name": "Wireless Mouse Logitech",
+    "Category": "Accessories",
+    "Price": "29.99",
+    "Stock": "100",
+    "description": "<script>alert('xss')</script>Ergonomic wireless mouse",
+    "rating": "4.2",
+    "url": ""
+  },
+  {
+    "Product ID": "P005",
+    "Product_Name": "  Mechanical Keyboard  ",
+    "Category": "Accessories",
+    "Price": "89.50",
+    "Stock": "0",
+    "description": "RGB mechanical gaming keyboard",
+    "rating": "4.7",
+    "url": "https://example.com/keyboard"
+  }
+]
